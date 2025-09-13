@@ -234,27 +234,23 @@ def main(argv: list[str]) -> None:  # pylint: disable=unused-argument
             "use --project_id flag."
         )
     if not location:
-        print("\nError: Missing required GCP Location.")
-        print(
-            "Set the GOOGLE_CLOUD_LOCATION environment variable or use "
+        raise app.UsageError(
+            "Missing required GCP Location. Set GOOGLE_CLOUD_LOCATION or use "
             "--location flag."
         )
-        return
     if not bucket_name:
-        print("\nError: Missing required GCS Bucket Name.")
-        print(
-            "Set the GOOGLE_CLOUD_STORAGE_BUCKET environment variable or use "
-            "--bucket flag."
+        raise app.UsageError(
+            "Missing required GCS Bucket Name. Set GOOGLE_CLOUD_STORAGE_BUCKET "
+            "or use --bucket flag."
         )
-        return
     if not FLAGS.create and not FLAGS.delete:
-        print("\nError: You must specify either --create or --delete flag.")
-        return
-    if FLAGS.delete and not FLAGS.resource_id:
-        print(
-            "\nError: --resource_id is required when using the --delete flag."
+        raise app.UsageError(
+            "You must specify either --create or --delete flag."
         )
-        return
+    if FLAGS.delete and not FLAGS.resource_id:
+        raise app.UsageError(
+            "--resource_id is required when using the --delete flag."
+        )
     # --- End Input Validation ---
 
     try:
